@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+  <meta charset="UTF-8">
+  <title>Add {{ table }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-lg mx-auto bg-white p-6 shadow rounded-lg">
+    <h1 class="text-2xl font-bold mb-4 text-blue-600">Add to {{ table.title() }}</h1>
+    <form method="POST">
+      {% for col in columns %}
+        {% if col.Field != 'id' and 'auto_increment' not in col.Extra %}
+          <div class="mb-4">
+            <label class="block text-gray-700">{{ col.Field.replace('_', ' ').title() }}</label>
+            <input name="{{ col.Field }}" type="text" required class="w-full border rounded p-2" />
+          </div>
+        {% endif %}
+      {% endfor %}
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
